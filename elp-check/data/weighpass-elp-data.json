@@ -1,0 +1,287 @@
+{
+  "version": "2026-12-04",
+  "stationCount": 20,
+  "stations": [
+    {
+      "id": "i10-ehrenberg-eb",
+      "name": "Ehrenberg Port of Entry",
+      "highway": "I-10 EB",
+      "state_code": "AZ",
+      "milepost": "MP 4",
+      "is_border_zone": 0,
+      "steep_grade_note": "CA/AZ State Line Freight Gate",
+      "inspection_focus": "IFTA Cab Card + Medical Examiner Certificate + ELP"
+    },
+    {
+      "id": "i40-kingman-eb",
+      "name": "Kingman Port of Entry",
+      "highway": "I-40 EB",
+      "state_code": "AZ",
+      "milepost": "MP 48",
+      "is_border_zone": 0,
+      "steep_grade_note": "High Desert Long-Haul Corridor",
+      "inspection_focus": "ELP Conversational Stop + Logbook 30-Min Break Audit"
+    },
+    {
+      "id": "i10-banning-wb",
+      "name": "Banning Desert Hills Inspection Facility",
+      "highway": "I-10 WB",
+      "state_code": "CA",
+      "milepost": "MP 104",
+      "is_border_zone": 0,
+      "steep_grade_note": "San Gorgonio Pass Approach",
+      "inspection_focus": "CVSA Level I Full Air Brake + CARB + English Sign Check"
+    },
+    {
+      "id": "i5-cottonwood-sb",
+      "name": "Cottonwood Scales",
+      "highway": "I-5 SB",
+      "state_code": "CA",
+      "milepost": "MP 636",
+      "is_border_zone": 0,
+      "steep_grade_note": "Siskiyou Pass Freight Artery",
+      "inspection_focus": "55 MPH California Truck Speed + Tandem Kingpin Setting"
+    },
+    {
+      "id": "sr905-otay-border",
+      "name": "Otay Mesa Commercial Port of Entry",
+      "highway": "SR-905 NB",
+      "state_code": "CA",
+      "milepost": "MP 1",
+      "is_border_zone": 1,
+      "steep_grade_note": "U.S.–Mexico Border Commercial Zone",
+      "inspection_focus": "MC-SEE-2026-0002 Commercial Zone Citation vs Interior OOS"
+    },
+    {
+      "id": "i80-donner-truckee",
+      "name": "Truckee / Donner Pass Inspection Facility",
+      "highway": "I-80 WB",
+      "state_code": "CA",
+      "milepost": "MP 185",
+      "is_border_zone": 0,
+      "steep_grade_note": "6% Downgrade · Chain Control",
+      "inspection_focus": "Winter Chain Law VMS + Low-Gear Descent + ELD 11h Limit"
+    },
+    {
+      "id": "i70-dumont-vail",
+      "name": "Dumont Port of Entry (Eisenhower / Vail Grade)",
+      "highway": "I-70 WB",
+      "state_code": "CO",
+      "milepost": "MP 235",
+      "is_border_zone": 0,
+      "steep_grade_note": "7% Steep Downgrade · Runaway Ramps",
+      "inspection_focus": "Mountain Brake Check + Runaway Ramp MUTCD Sign Oral"
+    },
+    {
+      "id": "i75-wildwood-sb",
+      "name": "Wildwood / Ocala Ag & DOT Inspection",
+      "highway": "I-75 SB",
+      "state_code": "FL",
+      "milepost": "MP 333",
+      "is_border_zone": 0,
+      "steep_grade_note": "Florida Produce & Reefer Corridor",
+      "inspection_focus": "Reefer Bill of Lading + FDOT English Comprehension"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1_trooper_bol",
+      "stage": "Stage 1/5 · Weigh Station Pull-In",
+      "station": "Laredo North I-35 Inspection (TX · MP 27)",
+      "badge": "49 CFR § 391.11(b)(2) · NO TRANSLATORS",
+      "prompt": "Good morning driver. Set your parking brakes and keep your phone put away—no translation apps allowed. Where did you pick up this load, where is it headed, and how many driving hours are left on your ELD?",
+      "cardType": "bol",
+      "cardData": {
+        "bol": "BOL-88412",
+        "origin": "Laredo, TX",
+        "destination": "Chicago, IL",
+        "commodity": "Fresh Avocados (41,800 lbs)",
+        "hazmat": "NO (Non-Hazmat)",
+        "eldDrive": "6.5 hrs left",
+        "eldWindow": "8.0 hrs left"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Officer, I picked up Fresh Avocados in Laredo, Texas, heading to Chicago, Illinois, 41,800 pounds non-hazmat, with 6.5 driving hours left on my ELD.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Hold on officer, let me open Google Translate on my phone so you can read my Bill of Lading.",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "I'm driving a truck from Mexico to Illinois with fruit and I think my ELD says 14 hours.",
+          "correct": false
+        }
+      ],
+      "coaching": {
+        "es": "Mencione claramente: origen (Laredo, Texas), destino (Chicago, Illinois), carga (fresh avocados, 41,800 pounds en BOL-88412, no hazmat) y 6.5 horas restantes en su ELD.",
+        "pa": "ਸਾਫ਼ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਦੱਸੋ: ਲੋਡ Laredo, TX ਤੋਂ ਚੁੱਕਿਆ, Chicago, IL ਜਾ ਰਿਹਾ ਹੈ, Fresh Avocados (41,800 lbs, no hazmat) ਅਤੇ ELD ਵਿੱਚ 6.5 ਘੰਟੇ ਬਾਕੀ ਹਨ।",
+        "ru": "Чётко назовите по-английски: погрузка в Laredo, доставка в Chicago, груз Fresh Avocados (41 800 фунтов, без hazmat), остаток времени в ELD — 6.5 часов.",
+        "zh": "请用英语连贯回答：从得州 Laredo 装货发往芝加哥，货物为牛油果（41,800 磅，提单 BOL-88412，无危化品），ELD 剩余可驾驶时长 6.5 小时。",
+        "en": "State origin (Laredo), destination (Chicago), cargo (Fresh Avocados, 41,800 lbs, non-hazmat), and 6.5 hours remaining on your ELD."
+      }
+    },
+    {
+      "id": "q2_eld_clock",
+      "stage": "Stage 2/5 · Hours-of-Service & ELD Check",
+      "station": "Kingman Port of Entry I-40 EB (AZ · MP 48)",
+      "badge": "49 CFR § 395.3 · HOS ORAL",
+      "prompt": "Driver, show me your ELD screen. How many hours can you drive in a shift, what is your total on-duty window, and when is a 30-minute break required?",
+      "cardType": "eld",
+      "cardData": {
+        "driveLeft": "6.5h / 11h Drive Limit",
+        "windowLeft": "8.0h / 14h On-Duty Window",
+        "cycleLeft": "42.0h / 70h 8-Day Cycle",
+        "lastBreak": "30-min off-duty break logged in San Antonio"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Up to 11 hours driving inside a 14-hour consecutive window after 10 hours off duty, with a 30-minute break before 8 hours of cumulative driving.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "I can drive 14 hours straight every day as long as I stop for 15 minutes for fuel.",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "There is no driving limit if my dispatch gives me an urgent produce delivery.",
+          "correct": false
+        }
+      ],
+      "coaching": {
+        "en": "State the exact federal limits clearly: 11-hour driving limit inside a 14-hour window after 10 hours off duty, and a mandatory 30-minute break after 8 cumulative driving hours.",
+        "es": "Diga los números exactos en inglés: máximo 11 horas de manejo dentro de una ventana de 14 horas (tras 10 horas libres) y pausa obligatoria de 30 minutos antes de las 8 horas de manejo.",
+        "pa": "ਸਹੀ ਨੰਬਰ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਦੱਸੋ: 10 ਘੰਟੇ ਆਰਾਮ ਤੋਂ ਬਾਅਦ 14 ਘੰਟੇ ਦੀ ਵਿੰਡੋ ਵਿੱਚ 11 ਘੰਟੇ ਡਰਾਈਵਿੰਗ, ਅਤੇ 8 ਘੰਟੇ ਡਰਾਈਵਿੰਗ ਤੋਂ ਪਹਿਲਾਂ 30 ਮਿੰਟ ਦਾ ਬ੍ਰੇਕ ਜ਼ਰੂਰੀ ਹੈ।",
+        "ru": "Назовите точные лимиты: максимум 11 часов вождения в 14-часовом окне после 10 часов отдыха и обязательный 30-минутный перерыв через 8 часов езды.",
+        "zh": "必须精准报出 ELD 联邦硬指标：连续休息 10 小时后，在 14 小时执勤窗口内最多驾驶 11 小时；累计驾驶满 8 小时前必须完成 30 分钟休息！"
+      }
+    },
+    {
+      "id": "q3_mutcd_vms",
+      "stage": "Stage 3/5 · Glowing Highway VMS Sign",
+      "station": "I-80 Donner Pass / I-10 Banning Corridor",
+      "badge": "MUTCD VMS-WIND-60 · MEANING & ACTION",
+      "prompt": "Tell me in plain English what this overhead LED highway board warns about and what you must do right now if your trailer is empty.",
+      "cardType": "vms",
+      "cardData": {
+        "topLine": "SEVERE CROSSWINDS 60+ MPH",
+        "middleLine": "CLOSED TO LIGHT &",
+        "bottomLine": "HIGH PROFILE TRAILERS"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Extreme 60 mile-per-hour crosswinds ahead; the highway is closed to empty or light high-profile trailers due to blowover risk, so I must exit and park until lifted.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It means trucks should turn on hazard flashers and speed up through the canyon.",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "It only applies to passenger cars, not 53-foot semi-trailers.",
+          "correct": false
+        }
+      ],
+      "coaching": {
+        "es": "Vientos cruzados de 60+ mph: cerrado para cajas vacías o ligeras por riesgo de volcadura; debo salir y estacionar.",
+        "pa": "60+ mph ਤੇਜ਼ ਹਵਾਵਾਂ: ਖਾਲੀ ਜਾਂ ਹਲਕੇ ਟ੍ਰੇਲਰਾਂ ਲਈ ਸੜਕ ਬੰਦ ਹੈ, ਪਲਟਣ ਦੇ ਖਤਰੇ ਕਾਰਨ ਟਰੱਕ ਪਾਰਕ ਕਰੋ।",
+        "ru": "Ураганный боковой ветер 60+ миль/ч: проезд пустым и лёгким фурам закрыт — съехать на стоянку.",
+        "zh": "前方 60+ 英里强横风：空车或轻载高厢挂车极易侧翻，高速已对此类车辆封闭，必须立即驶出停靠等待解除。",
+        "en": "Highway closed to empty/light high-profile vans due to 60+ mph blowover gusts—exit and park safely."
+      }
+    },
+    {
+      "id": "q4_air_brakes",
+      "stage": "Stage 4/5 · CDL 4-Step Air Brakes PSI Lab",
+      "station": "Banning Desert Hills I-10 WB (CA · MP 104)",
+      "badge": "CDL AUTO-FAIL CRITICAL · 49 CFR § 393",
+      "prompt": "CDL Air Brakes Critical Test: Chock wheels, release parking brakes with engine off and key ON, and talk me through your Applied Leakage test, Low-Air Warning test, and Spring Brake Pop-Out PSI numbers.",
+      "cardType": "gauge",
+      "cardData": {
+        "primaryPsi": 120,
+        "secondaryPsi": 118,
+        "steps": [
+          "1. Governor Cut-Out (~120–140 PSI)",
+          "2. Applied Leak Rate (≤ 4 PSI in 1 Min Combo)",
+          "3. Low-Air Warning Buzzer/Light (≥ 55–60 PSI)",
+          "4. Tractor & Trailer Spring Valves Pop-Out (20–45 PSI)"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Hold service brake 1 min (≤4 PSI loss combo); fan brakes until low-air buzzer/light activates at or above 60 PSI; keep fanning until both spring valves pop out between 20–45 PSI.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Idle the engine up to 150 PSI, hold brake for 10 seconds (≤10 PSI loss), and stop before 60 PSI.",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Only check the yellow tractor parking knob — the trailer red valve pops out later around 5 PSI.",
+          "correct": false
+        }
+      ],
+      "coaching": {
+        "es": "¡Fallo automático si olvida un número! 1) Freno pisado 1 minuto: pérdida máxima 4 PSI. 2) Alarma de aire bajo se enciende ≥ 55–60 PSI. 3) Válvulas amarilla y roja saltan solas entre 20 y 45 PSI.",
+        "pa": "ਇੱਕ ਵੀ ਨੰਬਰ ਭੁੱਲੇ ਤਾਂ ਸਿੱਧਾ ਫੇਲ੍ਹ! 1) 1 ਮਿੰਟ ਬ੍ਰੇਕ ਦਬਾ ਕੇ ਰੱਖੋ: 4 PSI ਤੋਂ ਵੱਧ ਹਵਾ ਨਾ ਘਟੇ। 2) Low-air ਅਲਾਰਮ 60 PSI 'ਤੇ ਵੱਜੇ। 3) ਦੋਵੇਂ ਪਾਰਕਿੰਗ ਵਾਲਵ 20 ਤੋਂ 45 PSI ਵਿਚਕਾਰ ਬਾਹਰ ਆਉਣ।",
+        "ru": "Авто-несдача при пропуске любого шага: 1) Удержание тормоза 1 мин — потеря ≤ 4 PSI. 2) Сигнал низкого давления ≥ 55–60 PSI. 3) Клапаны стояночного тормоза отстреливают при 20–45 PSI.",
+        "zh": "CDL 气刹头号一票否决项！必须按顺序说出 3 组硬数字：① 熄火通电松驻车阀，踩死脚刹满 1 分钟，组合车漏气不超过 4 PSI；② 连续踩放刹，气压降至 60 PSI 前低气压声光报警必响；③ 继续踩放至 20–45 PSI 之间，主挂车两个驻车制动阀必须自动弹出！",
+        "en": "Hit all 3 mandatory thresholds: ≤4 PSI loss in 1 min holding foot brake; low-air warning buzzer/light ≥55–60 PSI; both spring valves pop out between 20 and 45 PSI."
+      }
+    },
+    {
+      "id": "q5_hazmat_papers",
+      "stage": "Stage 5/5 · Shipping Papers & Rail Grade Stop",
+      "station": "Houston – Atlanta Class 3 Corridor",
+      "badge": "49 CFR § 177.817 · § 392.10",
+      "prompt": "DOT Hazmat inspection. Keep both hands where I can see them and answer in English. What are you hauling today, is it placarded hazardous material, and where are your shipping papers kept while driving?",
+      "cardType": "bol",
+      "cardData": {
+        "bol": "HM-30914",
+        "origin": "Houston, TX",
+        "destination": "Atlanta, GA",
+        "commodity": "Paint Solvent (Class 3 Flammable) (36,400 lbs)",
+        "hazmat": "YES · CLASS 3 FLAMMABLE PLACARDS",
+        "eldDrive": "4.0 hrs left",
+        "eldWindow": "5.5 hrs left"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Hauling Class 3 Flammable Paint Solvent from Houston to Atlanta; shipping papers and ERG are within reach in the driver door pouch, and I always stop 15–50 ft before railroad tracks.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "My Hazmat shipping papers are locked inside the sleeper berth briefcase for safety.",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "I only need to slow down at railroad crossings if I hear a train horn.",
+          "correct": false
+        }
+      ],
+      "coaching": {
+        "es": "Carga Hazmat Clase 3: diga que lleva Paint Solvent inflamable de Houston a Atlanta, papeles en la bolsa de la puerta (door pouch), 4 horas de manejo y parada obligatoria en vías de tren.",
+        "pa": "Hazmat Class 3: ਦੱਸੋ ਕਿ Paint Solvent Houston ਤੋਂ Atlanta ਜਾ ਰਿਹਾ ਹੈ, ਪੇਪਰ ਡਰਾਈਵਰ ਡੋਰ ਪਾਊਚ ਵਿੱਚ ਹਨ, ਅਤੇ ਰੇਲਵੇ ਕਰਾਸਿੰਗ 'ਤੇ ਰੁਕਣਾ ਲਾਜ਼ਮੀ ਹੈ।",
+        "ru": "Груз Hazmat Class 3: документы должны лежать в кармане двери водителя (driver door pouch) на виду; перед ж/д переездом обязательна полная остановка.",
+        "zh": "危化品必考点：说明从休斯顿运往亚特兰大的第 3 类易燃溶剂，随车危化单据放在车门袋触手可及处，剩余 4 小时，遇铁路道口必须停车观察！",
+        "en": "Confirm Class 3 Flammable load from Houston to Atlanta, shipping papers within reach in driver door pouch, 4.0h drive left, and mandatory stop 15–50 ft before railroad tracks."
+      }
+    }
+  ]
+}
