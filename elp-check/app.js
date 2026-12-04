@@ -95,6 +95,7 @@
 
   function applyTranslations() {
     const s = Engine.getStrings(currentLang);
+    document.documentElement.lang = currentLang === "zh" ? "zh-Hans" : currentLang;
     document.getElementById("heroEyebrow").textContent = s.eyebrow;
     document.getElementById("heroTitle").textContent = s.heroTitle;
     document.getElementById("heroSub").textContent = s.heroSub;
@@ -277,7 +278,11 @@
       })
       .join("");
 
-    const shareMsg = Engine.buildShareText(currentLang, res, Config.PUBLIC_CHECK_URL);
+    const langShareUrl =
+      currentLang === "en"
+        ? "https://weighpass.krisfun.com/elp-check/"
+        : `https://weighpass.krisfun.com/elp-check/${currentLang}/`;
+    const shareMsg = Engine.buildShareText(currentLang, res, langShareUrl);
     whatsappBtn.href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
     copyShareBtn.onclick = async () => {
       try {
@@ -430,10 +435,15 @@
     `;
   });
 
-  // Allow deep-link ?lang=pa or ?lang=zh
+  // Respect ?lang= query first, then static page default window.WEIGHPASS_DEFAULT_LANG, else English
   const urlLang = new URLSearchParams(window.location.search).get("lang");
+  const defaultPageLang = window.WEIGHPASS_DEFAULT_LANG;
   if (urlLang && Engine.LANGUAGES.some((l) => l.code === urlLang)) {
     currentLang = urlLang;
+  } else if (defaultPageLang && Engine.LANGUAGES.some((l) => l.code === defaultPageLang)) {
+    currentLang = defaultPageLang;
+  } else {
+    currentLang = "en";
   }
   renderLanguageBar();
   applyTranslations();

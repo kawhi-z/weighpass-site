@@ -1,0 +1,17 @@
+# WeighPass — 2026 DOT Roadside English (49 CFR § 391.11) & CDL Air Brakes Trainer
+
+> Bilingual/multilingual roadside inspection readiness for commercial truck drivers on iOS, Android Chrome, and carrier fleets across 20 major U.S. weigh stations.
+
+- Home & 20 U.S. Weigh Stations: https://weighpass.krisfun.com/
+- Free 60-Second Self-Check (English): https://weighpass.krisfun.com/elp-check/
+- Español (Spanish): https://weighpass.krisfun.com/elp-check/es/
+- ਪੰਜਾਬੀ (Punjabi): https://weighpass.krisfun.com/elp-check/pa/
+- Русский (Russian): https://weighpass.krisfun.com/elp-check/ru/
+- 中文 (Chinese): https://weighpass.krisfun.com/elp-check/zh/
+- iOS App Store: https://apps.apple.com/app/id6841892409
+
+## Core Features
+- Live DOT Trooper voice inspection scenarios (BOL, Hazmat shipping papers, ELD 11h/14h/70h rules)
+- Glowing MUTCD & Variable Message Sign oral drills
+- Interactive CDL Class A/B 4-step Air Brakes PSI leak, buzzer (≥60 PSI), and spring-brake pop-out (20–45 PSI) lab
+- Printable 49 CFR § 391.11(b)(2) employer compliance training invoice for Android & fleet reimbursement

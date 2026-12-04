@@ -217,7 +217,11 @@
   }
 
   function buildShareText(lang, result, pageUrl) {
-    const base = pageUrl || "https://kawhi-z.github.io/weighpass-site/elp-check/";
+    const defaultUrl =
+      lang && lang !== "en"
+        ? `https://weighpass.krisfun.com/elp-check/${lang}/`
+        : "https://weighpass.krisfun.com/elp-check/";
+    const base = pageUrl || defaultUrl;
     if (lang === "es") {
       return `Acabo de hacer la prueba rápida de inglés DOT (49 CFR § 391.11) + Frenos de Aire CDL: ${result.score}/${result.total} (${result.pct}%). Pruébala gratis en tu celular sin traductor: ${base}`;
     }

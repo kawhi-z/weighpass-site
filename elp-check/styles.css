@@ -402,12 +402,81 @@ input, select {
   display: none !important;
 }
 
+.seo-footer-links {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.seo-footer-links a {
+  color: var(--amber-bright);
+  text-decoration: none;
+  margin-right: 12px;
+}
+
+.faq-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.faq-item {
+  background: #121017;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 16px;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+
+.faq-item p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.lang-seo-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.lang-seo-pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-bright);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lang-seo-pill[aria-current="page"] {
+  background: var(--amber);
+  color: #111827;
+  border-color: var(--amber-bright);
+}
+
 @media print {
   body {
     background: #ffffff !important;
     color: #111827 !important;
   }
-  .no-print, .topbar, .lang-bar, #heroSection, #quizSection, #resultsSection, #pricingCards {
+  .no-print, .topbar, .lang-bar, #heroSection, #quizSection, #resultsSection, #pricingCards, #seoInfoCard, footer {
     display: none !important;
   }
   #invoiceCard, #invoiceSheet {

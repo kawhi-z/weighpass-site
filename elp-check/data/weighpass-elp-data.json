@@ -81,6 +81,126 @@
       "is_border_zone": 0,
       "steep_grade_note": "Florida Produce & Reefer Corridor",
       "inspection_focus": "Reefer Bill of Lading + FDOT English Comprehension"
+    },
+    {
+      "id": "i80-joliet-wb",
+      "name": "Bolingbrook / Joliet Weigh Station",
+      "highway": "I-55 / I-80",
+      "state_code": "IL",
+      "milepost": "MP 266",
+      "is_border_zone": 0,
+      "steep_grade_note": "Chicagoland Intermodal Hub",
+      "inspection_focus": "Gross Axle Weight 80,000 lbs + Intermodal Seal & BOL"
+    },
+    {
+      "id": "i35-olathe-nb",
+      "name": "Olathe / Kansas City Scale Facility",
+      "highway": "I-35 NB",
+      "state_code": "KS",
+      "milepost": "MP 213",
+      "is_border_zone": 0,
+      "steep_grade_note": "Midwest Heartland Crossroads",
+      "inspection_focus": "CVSA Level III Credentials + 70-Hour/8-Day Cycle"
+    },
+    {
+      "id": "i78-greenwich-eb",
+      "name": "Greenwich Weigh Station",
+      "highway": "I-78 EB",
+      "state_code": "NJ",
+      "milepost": "MP 4",
+      "is_border_zone": 0,
+      "steep_grade_note": "Port Newark / NYC Approach",
+      "inspection_focus": "13'-6\" Clearance + Bridge Weight & Route Restrictions"
+    },
+    {
+      "id": "i84-cabbage-hill",
+      "name": "Farewell Bend / Emigrant Hill (Cabbage Patch)",
+      "highway": "I-84 WB",
+      "state_code": "OR",
+      "milepost": "MP 353",
+      "is_border_zone": 0,
+      "steep_grade_note": "6% 6-Mile Winding Downgrade",
+      "inspection_focus": "Weight-Specific Truck Speed Sign + J-Brake Rules"
+    },
+    {
+      "id": "i40-knoxville-wb",
+      "name": "Knoxville Watt Road Scales",
+      "highway": "I-40 WB",
+      "state_code": "TN",
+      "milepost": "MP 371",
+      "is_border_zone": 0,
+      "steep_grade_note": "Smoky Mountains Freight Spine",
+      "inspection_focus": "THP Strict English ELP Stage 1 & Stage 2 Sign Flash"
+    },
+    {
+      "id": "i24-monteagle-eb",
+      "name": "Monteagle Mountain Inspection Pullout",
+      "highway": "I-24 EB",
+      "state_code": "TN",
+      "milepost": "MP 135",
+      "is_border_zone": 0,
+      "steep_grade_note": "6% 4-Mile Steep Descent",
+      "inspection_focus": "Mandatory Brake Check Area + Runaway Truck Ramp"
+    },
+    {
+      "id": "i35-laredo-nb",
+      "name": "Laredo North I-35 Inspection Station",
+      "highway": "I-35 NB",
+      "state_code": "TX",
+      "milepost": "MP 27",
+      "is_border_zone": 0,
+      "steep_grade_note": "Flat Heavy Freight Corridor",
+      "inspection_focus": "49 CFR § 391.11 ELP Interview + Produce/Cross-Border BOL + ELD"
+    },
+    {
+      "id": "us281-pharr-border",
+      "name": "Pharr–Reynosa International Truck Bridge",
+      "highway": "US-281 NB",
+      "state_code": "TX",
+      "milepost": "MP 2",
+      "is_border_zone": 1,
+      "steep_grade_note": "U.S.–Mexico Border Commercial Zone",
+      "inspection_focus": "Border Drayage vs Interstate Dispatch ELP Verification"
+    },
+    {
+      "id": "i95-dumfries-nb",
+      "name": "Dumfries Weigh & Inspection Station",
+      "highway": "I-95 NB",
+      "state_code": "VA",
+      "milepost": "MP 151",
+      "is_border_zone": 0,
+      "steep_grade_note": "Northeast Megalopolis Corridor",
+      "inspection_focus": "Hazmat Tunnel Restrictions + HOS 14-Hour Window Check"
+    },
+    {
+      "id": "i81-stephens-city",
+      "name": "Stephens City Weigh Station",
+      "highway": "I-81 SB",
+      "state_code": "VA",
+      "milepost": "MP 304",
+      "is_border_zone": 0,
+      "steep_grade_note": " Shenandoah Heavy Truck Corridor",
+      "inspection_focus": "CVSA Level II Walkaround + Steer Tire Tread Depth"
+    },
+    {
+      "id": "i90-cle-elum-wb",
+      "name": "Cle Elum Weigh Station (Snoqualmie Pass)",
+      "highway": "I-90 WB",
+      "state_code": "WA",
+      "milepost": "MP 80",
+      "is_border_zone": 0,
+      "steep_grade_note": "Snoqualmie Pass Chain & Traction",
+      "inspection_focus": "Traction Tire / Chain Requirement VMS Comprehension"
+    },
+    {
+      "id": "i80-laramie-wb",
+      "name": "Evanston / Laramie Port of Entry",
+      "highway": "I-80 WB",
+      "state_code": "WY",
+      "milepost": "MP 312",
+      "is_border_zone": 0,
+      "steep_grade_note": "70+ MPH Crosswind Blowover Zone",
+      "inspection_focus": "High-Wind Light-Trailer Restriction VMS Oral"
     }
   ],
   "questions": [

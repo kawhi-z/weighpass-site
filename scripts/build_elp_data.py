@@ -227,7 +227,7 @@ def main() -> None:
     payload = {
         "version": "2026-12-04",
         "stationCount": len(stations),
-        "stations": stations[:8],
+        "stations": stations,
         "questions": questions,
     }
 
