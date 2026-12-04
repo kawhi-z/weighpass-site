@@ -202,7 +202,7 @@
     if (correctCount === total) {
       verdictKey = "pass";
       oosRisk = "LOW";
-    } else if (correctCount >= Math.max(3, total - 1)) {
+    } else if (correctCount >= Math.ceil(total * 0.6)) {
       verdictKey = "border";
       oosRisk = "MODERATE";
     }
