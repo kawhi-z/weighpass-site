@@ -12,7 +12,7 @@ SITE_DIR = Path(__file__).resolve().parent.parent
 DATA_PATH = SITE_DIR / "elp-check" / "data" / "weighpass-elp-data.json"
 DOMAIN = "https://weighpass.krisfun.com"
 IOS_URL = "https://apps.apple.com/app/id6841892409"
-TODAY = "2026-12-04"
+TODAY = "2026-12-06"
 
 LANG_SPECS = [
     {
@@ -327,6 +327,7 @@ def build_root_index(stations: list[dict]) -> None:
     footer {{ margin-top: 52px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.1); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }}
     footer a {{ color: var(--mint); text-decoration: none; margin-right: 16px; }}
   </style>
+  <script src="analytics.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -465,9 +466,17 @@ def build_root_index(stations: list[dict]) -> None:
         osc.start(); osc.stop(ctx.currentTime + 0.12);
       }} catch {{}}
       document.getElementById("modelAns").style.display = "block";
+      if (window.WeighPassTrack) {{
+        window.WeighPassTrack("web_demo_revealed", {{ page: "home" }});
+      }}
     }}
     async function submitLead(e) {{
       e.preventDefault();
+      if (window.WeighPassTrack) {{
+        window.WeighPassTrack("web_waitlist_submitted", {{
+          lang: document.getElementById("lang").value
+        }});
+      }}
       document.getElementById("msg").textContent = "You're on the list! Use our 60-sec web check above or open WeighPass on iPhone.";
     }}
   </script>
@@ -570,6 +579,7 @@ def build_multilingual_elp_pages(ui_strings: dict[str, dict[str, str]]) -> list[
 {ld_graph}
   </script>
   <link rel="stylesheet" href="{rel_assets}styles.css" />
+  <script src="{rel_home}analytics.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -694,20 +704,20 @@ def build_multilingual_elp_pages(ui_strings: dict[str, dict[str, str]]) -> list[
   <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong style="color:var(--amber-bright);">WEIGHPASS ANDROID &amp; FLEET WEB PASS</strong>
+        <strong style="color:var(--amber-bright);">WEIGHPASS PRO · INSTANT IPHONE &amp; FLEET ACCESS</strong>
         <button type="button" class="btn btn-dark" id="checkoutCloseBtn" style="min-height:38px;padding:6px 12px;">✕</button>
       </div>
       <h3 style="margin:0 0 8px;" id="checkoutPlanTitle"></h3>
       <p style="font-size:14px;color:var(--ink-2);margin:0 0 14px;">
-        Use WeighPass right now on iPhone via App Store, or lock in your Android / Fleet Web Pass (Stripe Link activating) below:
+        On iPhone? Unlock WeighPass Pro immediately on the App Store (all 20 US weigh stations + AI Trooper voice stops). Need Android Web Pass or a 10-Driver Fleet / CDL School invoice? Request direct activation below:
       </p>
       <a class="btn btn-amber" id="checkoutIosLink" href="{IOS_URL}" target="_blank" rel="noopener" style="width:100%;margin-bottom:14px;">
-        Open WeighPass on iPhone App Store →
+        Unlock Instantly on iPhone App Store →
       </a>
       <form id="androidReserveForm">
         <input type="email" id="reserveEmail" placeholder="Driver or Safety Manager Email (Android / Fleet)" required />
         <input type="text" id="reserveCompany" placeholder="Carrier Name or Android Device (optional)" />
-        <button type="submit" class="btn btn-green" style="width:100%;">Request Direct Android / Fleet Stripe Link →</button>
+        <button type="submit" class="btn btn-green" style="width:100%;">Request Android / Fleet Access &amp; Invoice →</button>
       </form>
       <div id="androidReserveMsg" style="margin-top:10px;font-size:13.5px;color:#fde68a;"></div>
     </div>
@@ -756,6 +766,7 @@ def upgrade_legal_pages() -> list[str]:
             f'<meta name="robots" content="index, follow">'
             f'<link rel="canonical" href="{esc(canonical)}">'
             f'<link rel="icon" type="image/png" href="apple-touch-icon.png">'
+            f'<script src="analytics.js"></script>'
         )
         text = text.replace(text[text.index("<head>") : text.index("<style>")], new_head)
         if nav_bar not in text:

@@ -48,6 +48,12 @@
   const androidReserveForm = document.getElementById("androidReserveForm");
   const androidReserveMsg = document.getElementById("androidReserveMsg");
 
+  function track(name, props) {
+    if (typeof window.WeighPassTrack === "function") {
+      window.WeighPassTrack(name, props || {});
+    }
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -285,6 +291,7 @@
     const shareMsg = Engine.buildShareText(currentLang, res, langShareUrl);
     whatsappBtn.href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
     copyShareBtn.onclick = async () => {
+      track("web_elp_share_clicked", { channel: "copy", lang: currentLang });
       try {
         await navigator.clipboard.writeText(shareMsg);
         copyFeedback.textContent = "Copied! Paste into WhatsApp, Facebook, or WeChat.";
@@ -292,14 +299,28 @@
         copyFeedback.textContent = shareMsg;
       }
     };
+    return res;
   }
 
   function openCheckout(planType) {
-    const url = planType === "fleet10" ? Config.STRIPE_FLEET_10_URL : Config.STRIPE_PASS_90D_URL;
+    const url =
+      planType === "fleet10"
+        ? Config.CHECKOUT_FLEET_10_URL || Config.STRIPE_FLEET_10_URL
+        : Config.CHECKOUT_PASS_90D_URL || Config.STRIPE_PASS_90D_URL;
     if (url && /^https?:\/\//.test(url)) {
+      track("web_checkout_clicked", {
+        plan_type: planType,
+        mode: "external_checkout",
+        lang: currentLang,
+      });
       window.open(url, "_blank", "noopener");
       return;
     }
+    track("web_checkout_clicked", {
+      plan_type: planType,
+      mode: "ios_modal_fallback",
+      lang: currentLang,
+    });
     const s = Engine.getStrings(currentLang);
     checkoutPlanTitle.textContent = planType === "fleet10" ? `${s.fleetTitle} (${s.fleetPrice})` : `${s.pass90Title} (${s.pass90Price})`;
     checkoutIosLink.href = Config.IOS_APP_STORE_URL || "https://apps.apple.com/app/id6841892409";
@@ -322,6 +343,7 @@
     gaugePsi = 120;
     resultsSection.classList.add("hidden");
     quizSection.classList.remove("hidden");
+    track("web_elp_check_started", { lang: currentLang });
     renderQuestion();
     quizSection.scrollIntoView({ behavior: "smooth", block: "start" });
   });
@@ -347,9 +369,20 @@
     } else {
       quizSection.classList.add("hidden");
       resultsSection.classList.remove("hidden");
-      renderResults();
+      const res = renderResults();
+      track("web_elp_check_completed", {
+        lang: currentLang,
+        score: res.score,
+        total: res.total,
+        verdict_key: res.verdictKey,
+        oos_risk: res.oosRisk,
+      });
       resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+  });
+
+  whatsappBtn.addEventListener("click", () => {
+    track("web_elp_share_clicked", { channel: "whatsapp", lang: currentLang });
   });
 
   retakeBtn.addEventListener("click", () => {
@@ -367,10 +400,15 @@
     ev.preventDefault();
     const email = document.getElementById("reserveEmail").value.trim();
     const company = document.getElementById("reserveCompany").value.trim();
+    track("web_android_waitlist_submitted", {
+      lang: currentLang,
+      plan_title: checkoutPlanTitle.textContent || "",
+      has_company: Boolean(company),
+    });
     const mailto = `mailto:${Config.SUPPORT_EMAIL || "support@krisfun.com"}?subject=${encodeURIComponent(
       "WeighPass Android / Fleet Web Pass Request"
     )}&body=${encodeURIComponent(`Email: ${email}\nCompany/Fleet: ${company}\nPlan: ${checkoutPlanTitle.textContent}`)}`;
-    androidReserveMsg.innerHTML = `Saved! <a href="${mailto}" style="color:#fbbf24;">Tap here to send direct email request</a> or save this page for Stripe Web Checkout activation.`;
+    androidReserveMsg.innerHTML = `Saved! <a href="${mailto}" style="color:#fbbf24;">Tap here to email support@krisfun.com directly</a> for your Android Web Pass or Fleet / CDL School invoice.`;
   });
 
   toggleInvoiceBtn.addEventListener("click", () => {
@@ -381,11 +419,18 @@
   });
 
   genInvoiceBtn.addEventListener("click", () => {
+    const usdotVal = document.getElementById("invUsdot").value.trim();
+    const planVal = document.getElementById("invPlan").value;
+    track("web_invoice_generated", {
+      lang: currentLang,
+      plan_type: planVal,
+      has_usdot: Boolean(usdotVal),
+    });
     const inv = Engine.buildInvoiceData({
       companyName: document.getElementById("invCompany").value,
-      usdot: document.getElementById("invUsdot").value,
+      usdot: usdotVal,
       driverName: document.getElementById("invDriver").value,
-      planType: document.getElementById("invPlan").value,
+      planType: planVal,
       dateStr: new Date().toISOString().slice(0, 10),
     });
     invoiceSheet.classList.remove("hidden");

@@ -97,6 +97,7 @@
 }
   </script>
   <link rel="stylesheet" href="../styles.css" />
+  <script src="../../analytics.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -236,20 +237,20 @@
   <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong style="color:var(--amber-bright);">WEIGHPASS ANDROID &amp; FLEET WEB PASS</strong>
+        <strong style="color:var(--amber-bright);">WEIGHPASS PRO · INSTANT IPHONE &amp; FLEET ACCESS</strong>
         <button type="button" class="btn btn-dark" id="checkoutCloseBtn" style="min-height:38px;padding:6px 12px;">✕</button>
       </div>
       <h3 style="margin:0 0 8px;" id="checkoutPlanTitle"></h3>
       <p style="font-size:14px;color:var(--ink-2);margin:0 0 14px;">
-        Use WeighPass right now on iPhone via App Store, or lock in your Android / Fleet Web Pass (Stripe Link activating) below:
+        On iPhone? Unlock WeighPass Pro immediately on the App Store (all 20 US weigh stations + AI Trooper voice stops). Need Android Web Pass or a 10-Driver Fleet / CDL School invoice? Request direct activation below:
       </p>
       <a class="btn btn-amber" id="checkoutIosLink" href="https://apps.apple.com/app/id6841892409" target="_blank" rel="noopener" style="width:100%;margin-bottom:14px;">
-        Open WeighPass on iPhone App Store →
+        Unlock Instantly on iPhone App Store →
       </a>
       <form id="androidReserveForm">
         <input type="email" id="reserveEmail" placeholder="Driver or Safety Manager Email (Android / Fleet)" required />
         <input type="text" id="reserveCompany" placeholder="Carrier Name or Android Device (optional)" />
-        <button type="submit" class="btn btn-green" style="width:100%;">Request Direct Android / Fleet Stripe Link →</button>
+        <button type="submit" class="btn btn-green" style="width:100%;">Request Android / Fleet Access &amp; Invoice →</button>
       </form>
       <div id="androidReserveMsg" style="margin-top:10px;font-size:13.5px;color:#fde68a;"></div>
     </div>

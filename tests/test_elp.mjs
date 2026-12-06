@@ -56,6 +56,12 @@ assert.ok(inv.invoiceNumber.startsWith("WP-20261204-"));
 assert.equal(fs.readFileSync("./CNAME", "utf-8").trim(), "weighpass.krisfun.com", "CNAME must match weighpass.krisfun.com");
 assert.ok(fs.statSync("./og-card.png").size > 10240, "og-card.png must exist and exceed 10KB");
 
+const analyticsJs = fs.readFileSync("./analytics.js", "utf-8");
+assert.ok(
+  analyticsJs.includes("phc_sQ9ZP54aKp37shWTNJ26vcsKjBcSPPLEsF6V3TqevxXc") && analyticsJs.includes('app_id: "weighpass"'),
+  "analytics.js must include PostHog token and weighpass app_id"
+);
+
 const robots = fs.readFileSync("./robots.txt", "utf-8");
 assert.ok(robots.includes(`${DOMAIN}/sitemap.xml`), "robots.txt must reference weighpass.krisfun.com sitemap");
 
@@ -82,12 +88,14 @@ for (const u of locs) {
     htmlText.includes(`<link rel="canonical" href="${u}" />`) || htmlText.includes(`<link rel="canonical" href="${u}">`),
     `Missing canonical in ${diskPath}`
   );
+  assert.ok(htmlText.includes("analytics.js"), `Missing analytics.js script tag in ${diskPath}`);
 }
 
 // Verify all 5 multilingual ELP check pages have pre-rendered static <h1> and complete 6-hreflang cluster
 for (const sub of ["", "es/", "pa/", "ru/", "zh/"]) {
   const htmlText = fs.readFileSync(path.resolve("./elp-check", sub, "index.html"), "utf-8");
   assert.match(htmlText, /<h1 id="heroTitle">[^<]+<\/h1>/, `Static h1 must be non-empty in elp-check/${sub}index.html`);
+  assert.ok(!htmlText.includes("Stripe Link activating"), `Stale checkout placeholder found in elp-check/${sub}index.html`);
   for (const hlang of ["en", "es", "pa", "ru", "zh-Hans", "x-default"]) {
     assert.ok(htmlText.includes(`hreflang="${hlang}"`), `Missing hreflang=${hlang} in elp-check/${sub}index.html`);
   }
